@@ -7,9 +7,7 @@ from datetime import datetime
 import torch
 import torch.nn as nn
 
-# ------------------------------------------------------------
-# ✅ Define model class (must match your training code)
-# ------------------------------------------------------------
+
 class SimpleRNN(nn.Module):
     def __init__(self, input_size=128, hidden_size=64, output_size=10):
         super(SimpleRNN, self).__init__()
@@ -22,18 +20,13 @@ class SimpleRNN(nn.Module):
         return out
 
 
-# ------------------------------------------------------------
-# ✅ FastAPI setup
-# ------------------------------------------------------------
+
 app = FastAPI(title="Question Answer System")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, "trained_qa_model3.pkl")
 DB_PATH = os.path.join(BASE_DIR, "qa_history.db")
 
-# ------------------------------------------------------------
-# ✅ Initialize SQLite Database
-# ------------------------------------------------------------
 def init_db():
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
@@ -59,9 +52,7 @@ def save_to_db(question, answer):
 init_db()
 print("✅ SQLite database ready")
 
-# ------------------------------------------------------------
-# ✅ Load trained model
-# ------------------------------------------------------------
+
 model = None
 print("🔍 Checking model path:", MODEL_PATH)
 print("📦 File exists:", os.path.exists(MODEL_PATH))
@@ -74,9 +65,7 @@ except Exception as e:
     print("❌ Error loading model:", e)
     model = None
 
-# ------------------------------------------------------------
-# ✅ FastAPI routes
-# ------------------------------------------------------------
+
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 
